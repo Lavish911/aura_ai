@@ -1,0 +1,18 @@
+{
+    "Happy": [
+        "Share your positive energy with a friend.",
+        "Start a new project you've been putting off."
+    ],
+    "Sad": [
+        "Go for a 10-minute walk outside.",
+        "Write down 3 things you are grateful for."
+    ],
+    "Angry": [
+        "Do a 5-minute deep breathing exercise.",
+        "Listen to calming music for 15 minutes."
+    ],
+    "Neutral": [
+        "Organize your workspace.",
+        "Read 10 pages of a book."
+    ]
+}

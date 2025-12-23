@@ -1,0 +1,42 @@
+{
+  "Happy": {
+    "Extrovert": [
+      {"title": "Top 50 Global - Party Hits", "link": "https://open.spotify.com/playlist/37i9dQZEVXbMDoHDwVN2tF"},
+      {"title": "Feel Good Inc.", "link": "https://www.youtube.com/watch?v=HyHNuVaZJ-k"}
+    ],
+    "Introvert": [
+      {"title": "Happy Acoustic", "link": "https://open.spotify.com/playlist/37i9dQZF1DX5q67ZpWyRrZ"},
+      {"title": "Chill Lo-Fi Beats", "link": "https://www.youtube.com/watch?v=5qap5aO4i9A"}
+    ]
+  },
+  "Sad": {
+    "Extrovert": [
+      {"title": "Mood Booster", "link": "https://open.spotify.com/playlist/37i9dQZF1DX3rxVfP7KCrx"},
+      {"title": "Uplifting Pop", "link": "https://www.youtube.com/watch?v=ZbZSe6N_BXs"}
+    ],
+    "Introvert": [
+      {"title": "Sad Indie", "link": "https://open.spotify.com/playlist/37i9dQZF1DX7qK8ma5wgG1"},
+      {"title": "Rainy Day Jazz", "link": "https://www.youtube.com/watch?v=2OEL4P1Rz04"}
+    ]
+  },
+  "Angry": {
+    "Extrovert": [
+      {"title": "Workout Hype", "link": "https://open.spotify.com/playlist/37i9dQZF1DX76Wlfdnj7AP"},
+      {"title": "High Energy Rock", "link": "https://www.youtube.com/watch?v=pAgnJDJN4VA"}
+    ],
+    "Introvert": [
+      {"title": "Calm Down Classical", "link": "https://open.spotify.com/playlist/37i9dQZF1DWV7EzJMK2FUI"},
+      {"title": "Deep Focus", "link": "https://www.youtube.com/watch?v=8Xzx051db58"}
+    ]
+  },
+  "Neutral": {
+    "Extrovert": [
+      {"title": "Today's Top Hits", "link": "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"},
+      {"title": "Trending Now", "link": "https://www.youtube.com/watch?v=kffacxfA7G4"}
+    ],
+    "Introvert": [
+      {"title": "Peaceful Piano", "link": "https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO"},
+      {"title": "Ambient Study", "link": "https://www.youtube.com/watch?v=tNkZsRW7h2c"}
+    ]
+  }
+}
