@@ -1,184 +1,59 @@
-# AURA AI 🧠🎵
+# Aura AI
 
-**A multimodal AI recommendation system that combines facial-expression signals and text analysis to generate personalized content and wellness-oriented suggestions.**
+A mood journal for a short daily check-in. Choose a mood, write about your day, or add an optional photo. Review a reflection, try a small activity and listen to an original soundscape. No account or API key is needed.
 
-AURA AI is a Streamlit application built as an exploration of **Computer Vision + NLP + rule-based recommendation systems**. It combines visual emotion inference with text-based sentiment/personality proxies, then uses the resulting signals to select music, quotes, and simple activities.
+## Try it
 
-> **Project scope:** AURA AI is an experimental/academic AI project. Its emotion and personality outputs are model-based proxies and should not be treated as psychological, medical, or clinical assessments.
+1. Write “I’m tired after a long day at work” or pick one of five moods.
+2. Select **Reflect with Aura**. Check the suggested mood, choose **Change** to adjust it, or shuffle the activity.
+3. Play a soundscape. Select its title to change tracks or volume.
+4. Select **Save to journal**. Search the journal or explore **Insights** for the last 7 or 30 days.
 
-## ✨ What It Does
+## What runs on the device
 
-- **Multimodal input** — accepts a written description of the user's day and an optional camera image.
-- **Facial-expression analysis** — uses DeepFace to infer a dominant emotion from an image.
-- **Text analysis** — uses a pretrained Transformers sentiment model plus lightweight keyword heuristics to derive an introvert/extrovert proxy.
-- **Context-aware recommendations** — combines `(emotion, personality)` and maps the result to JSON-backed music, quote, and task recommendations.
-- **Mood analytics** — stores analysis history in CSV and visualizes emotion distribution with Plotly.
-- **Voice interaction** — supports microphone speech-to-text and local text-to-speech responses.
+- **Text** uses the AFINN-165 English sentiment lexicon, additional vocabulary, limited negation handling and intensity rules. Mixed signals and missing information are handled separately. Sarcasm, slang, other languages and complex context can be misread.
+- **Photos** use the Tiny Face Detector and expression network from [@vladmandic/face-api](https://github.com/vladmandic/face-api). The app loads these models from its own origin on demand. Photos with no clear face or multiple faces are rejected. An expression is an uncertain visual cue. No face matching, identity or personality classification is performed.
+- **Review** gives priority to your own selection. When cues conflict or are insufficient, Aura asks you to choose. Reflections and activities come from a small authored collection with context rules. The app is for self-reflection, not clinical assessment.
+- **Music** is synthesized with the Web Audio API. Four looping pieces use different scales, tempos, envelopes and filtered noise. No streaming service is needed.
+- **Journal** stores the chosen mood, optional note, time, entry ID and activity variant only after you save. Entries live in this browser’s local storage. Charts group them by local calendar day, excluding days without data from the averages.
 
-## 🔄 System Flow
+## Privacy and browser support
 
-```text
-             ┌──────────────────┐
-             │   User Inputs    │
-             │ Text + Camera    │
-             └────────┬─────────┘
-                      │
-          ┌───────────┴───────────┐
-          ▼                       ▼
-┌──────────────────┐    ┌──────────────────┐
-│   Text Analysis  │    │ Emotion Analysis │
-│ Transformers +   │    │    DeepFace      │
-│ Keyword Heuristics│    │                 │
-└────────┬─────────┘    └────────┬─────────┘
-         │                       │
-         └───────────┬───────────┘
-                     ▼
-          ┌─────────────────────┐
-          │ Recommendation      │
-          │ Engine              │
-          │ Emotion + Personality│
-          └──────────┬──────────┘
-                     ▼
-       ┌───────────────────────────┐
-       │ Song · Quote · Wellness   │
-       │ Task + Mood History       │
-       └───────────────────────────┘
+Notes and photos are processed locally. Photos and facial scores are discarded. This browser profile’s journal is readable by others with access to it, is not encrypted by the app and does not sync across devices. Clearing site storage removes entries. Export a JSON copy in settings before clearing data. The export contains the notes in plain text.
+
+Camera capture needs HTTPS or localhost and permission. You can also choose a JPEG, PNG or WebP file up to 12 MB. Voice input and read-aloud depend on browser support and can use browser-provided online speech services. Typing and manual check-in remain available without media permissions. No visitor data is included in the repository or needed for the app.
+
+## Development
+
+Use Node.js 22.12+ or 24 and npm.
+
+```sh
+npm ci
+npm test
+npm run dev
 ```
 
-## 🧠 Technical Approach
+Open the URL printed by Vite. For a production build, run `npm run build` and `npm run preview`. The assets script copies the fonts, licenses, expression model, face detector and browser runtime from locked npm dependencies. Only `dist/` is deployed. Vercel runs the test suite before building.
 
-### 1. Emotion Detection
+### Verification
 
-Camera input is converted from RGB to BGR before being passed to DeepFace. The application requests emotion analysis and uses the dominant detected emotion as the visual signal. The implementation also includes a neutral fallback when analysis fails or no usable prediction is returned.
+- `npm test` checks sentiment, abstention, user overrides, activity selection, escaping, journal validation and date aggregation.
+- In the development server, `/tests/photo.html` exercises the model against the landscape and face-api package fixtures. This test page and its sample photos are excluded from the published build.
+- For a manual check, save a sample entry, refresh, filter it in Journal, compare both Insights ranges, export, delete the test entry and confirm the empty state.
 
-### 2. Text / Personality Proxy
+### Source
 
-The text pipeline is intentionally lightweight rather than claiming to perform a validated personality assessment:
+| Path | Purpose |
+| --- | --- |
+| [src/reflect.js](src/reflect.js) | Signal interpretation, prompts, validation and daily summaries |
+| [src/inputs.js](src/inputs.js) | Photo inference, stream cleanup and dictation |
+| [src/audio.js](src/audio.js) | Web Audio soundscapes |
+| [src/library.js](src/library.js) | Journal and insights views |
+| [tests](tests) | Regression tests and model check |
+| [prototype](prototype) | Archived Streamlit version and original research draft, excluded from the web build |
 
-1. Check for predefined social/solitude-related keywords.
-2. If no strong keyword is found, run a pretrained sentiment-analysis Transformer.
-3. Map the resulting signal to an **Introvert / Extrovert proxy** for the recommendation layer.
+The earlier experiment used DeepFace, a transformer classifier and a shared CSV. Its original research draft documents that experiment and does not describe the current implementation. A fresh journal starts empty. No past CSV records are imported.
 
-This makes the project useful as a prototype while being transparent about the limitations of the approach.
+Typography uses Fraunces and DM Sans through Fontsource. Text analysis uses the [AFINN-165 package](https://github.com/words/afinn-165). The landscape was created for Aura using OpenAI image generation. The mood illustrations are custom SVGs.
 
-### 3. Recommendation Engine
-
-The recommendation layer is deterministic in structure but randomly selects from available content for variety. It loads playlists, quotes, and tasks from JSON files and maps the `(Emotion, Personality)` combination to an output recommendation.
-
-## 🎙️ Voice Mode
-
-AURA AI also includes a simple voice interface:
-
-- **Speech-to-text:** `SpeechRecognition` with Google recognition.
-- **Text-to-speech:** `pyttsx3`.
-- Speech output runs in a separate thread so the Streamlit UI is not blocked while audio is played.
-
-## 📊 Mood Analytics
-
-Each analysis can be recorded with:
-
-- Timestamp
-- Date
-- Detected emotion
-- Personality proxy
-- User note
-
-The history is stored in `data/history.csv` and visualized through an interactive Plotly chart and recent-entry table.
-
-## 🛠️ Tech Stack
-
-| Area | Technologies |
-|---|---|
-| Language | Python |
-| UI | Streamlit |
-| Computer Vision | DeepFace, OpenCV, NumPy |
-| NLP | Hugging Face Transformers, PyTorch |
-| Voice | SpeechRecognition, pyttsx3 |
-| Data & Analytics | Pandas, Plotly |
-| Recommendation Data | JSON |
-
-## 📁 Project Structure
-
-```text
-.
-├── app.py
-├── data/
-│   ├── history.csv
-│   ├── playlists.json
-│   ├── quotes.json
-│   └── tasks.json
-├── modules/
-│   ├── analytics.py
-│   ├── emotion_detection.py
-│   ├── personality_nlp.py
-│   ├── recommender.py
-│   └── voice_interaction.py
-└── research_paper_draft.md
-```
-
-## 🚀 Run Locally
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Lavish911/aura_ai.git
-cd aura_ai
-```
-
-### 2. Create a virtual environment
-
-**Windows:**
-
-```bash
-python -m venv .venv
-.venv\Scripts\activate
-```
-
-**macOS / Linux:**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-The project currently does not include a `requirements.txt`, so install the runtime dependencies directly:
-
-```bash
-pip install streamlit deepface transformers torch tf-keras opencv-python-headless SpeechRecognition pyttsx3 pandas plotly pyaudio
-```
-
-> **Note:** `PyAudio` may require platform-specific installation steps, especially on Windows or Linux. Voice Mode is optional; the core Streamlit application can be used without microphone input.
-
-### 4. Start the application
-
-```bash
-python -m streamlit run app.py
-```
-
-Then open the local Streamlit URL shown in your terminal.
-
-## 🔬 Research Context
-
-The repository also contains a draft describing the project's multimodal recommendation concept and methodology. The implementation should be treated as a prototype: the current personality module uses keyword heuristics and sentiment classification rather than a trained personality classifier.
-
-## ⚠️ Limitations
-
-- Facial-expression models infer visual expressions; they do **not** directly measure a person's true internal emotional state.
-- The Introvert/Extrovert output is a simplified proxy and is not a validated personality assessment.
-- Recommendations are driven by a lightweight rule/data-mapping layer rather than a learned recommender model.
-- Voice recognition depends on an internet connection for Google speech recognition.
-- Local CSV history is not designed as a secure multi-user data store.
-
-## 📄 License
-
-This repository is provided for academic/portfolio use. See the repository contents for the current licensing status.
-
-## 👤 Author
-
-**Lavish Rahangdale**  
-AI/ML Engineer · Full-Stack Developer
-
-- Portfolio: https://chic-cupcake-e22e59.netlify.app/
-- GitHub: https://github.com/Lavish911
+Built by [Lavish Rahangdale](https://github.com/Lavish911).

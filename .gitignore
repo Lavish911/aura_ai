@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vercel/
+public/models/
+public/fonts/
+public/face-api.js
+.env*
+*.log
+__pycache__/
+*.py[cod]
+**/data/history.csv
+.DS_Store

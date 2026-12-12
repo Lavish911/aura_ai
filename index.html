@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#fbf8f0" />
+    <meta
+      name="description"
+      content="A quiet moment to check in with yourself. Explore mood, music and reflection with a journal saved in your browser."
+    />
+    <meta property="og:title" content="Aura — A mood journal" />
+    <meta
+      property="og:description"
+      content="A daily check-in with a personal reflection and original soundscapes."
+    />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link
+      rel="preload"
+      href="/fonts/fraunces-latin-standard-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/golden-hour.webp" as="image" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Aura — Daily check-in</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="bar">
+        <a class="logo" href="#check-in" aria-label="Aura home"
+          ><img src="/mark.svg" width="46" height="46" alt="" />aura<span>AI</span></a
+        >
+        <nav aria-label="Main">
+          <a href="#check-in"><i data-i="sun"></i>Check-in</a>
+          <a href="#journal"><i data-i="book"></i>Journal</a>
+          <a href="#insights"><i data-i="chart"></i>Insights</a>
+        </nav>
+        <div class="utility">
+          <button class="help" id="about" aria-label="How it works">
+            <i data-i="help"></i><span>How it works</span>
+          </button>
+          <button class="round" id="settings" aria-label="Settings"><i data-i="gear"></i></button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="spread" class="spread">
+        <section id="content" aria-label="Daily check-in"></section>
+        <aside class="art" aria-label="Ambient music player">
+          <img
+            class="landscape"
+            src="/golden-hour.webp"
+            fetchpriority="high"
+            alt="Poppies by a still lake, with swallows over distant mountains in the evening sun"
+          />
+          <div class="player">
+            <button class="play" id="play" aria-label="Play soundscape">
+              <i data-i="play"></i>
+            </button>
+            <button class="track" id="tracks" aria-label="Choose a soundscape">
+              <span class="tname">Golden Hour</span><span class="ttype">Ambient piano</span>
+            </button>
+            <div class="wave" aria-hidden="true"></div>
+            <button id="skip" class="skip" aria-label="Next soundscape">
+              <i data-i="next"></i>
+            </button>
+          </div>
+        </aside>
+      </div>
+      <section id="library" hidden></section>
+    </main>
+    <dialog id="modal" aria-labelledby="dialog-title"><div id="sheet"></div></dialog>
+    <div class="toast" role="status" hidden></div>
+    <noscript
+      >Aura needs JavaScript for on-device analysis and your journal. Please enable it and reload
+      this page.</noscript
+    >
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

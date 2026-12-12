@@ -1,0 +1,21 @@
+{
+  "name": "aura-check-in",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/assets.mjs && vite",
+    "build": "node scripts/assets.mjs && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/fraunces": "5.3.1",
+    "@vladmandic/face-api": "1.7.15",
+    "afinn-165": "2.0.2"
+  },
+  "devDependencies": {
+    "vite": "8.4.2"
+  }
+}

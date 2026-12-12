@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Local expression test</title>
+  <body>
+    Loading model…
+    <script type="module">
+      import { scanPhoto } from '../src/inputs.js'
+      try {
+        const image = new Image()
+        image.src = '/golden-hour.webp'
+        await image.decode()
+        const result = await scanPhoto(image)
+        if (!String(result).startsWith('No clear face'))
+          throw Error('Expected no face on landscape')
+        document.body.textContent = 'Landscape rejected. Testing the package samples…'
+        const outputs = []
+        for (let n = 1; n <= 3; n++) {
+          image.src = '/node_modules/@vladmandic/face-api/demo/sample' + n + '.jpg'
+          await image.decode()
+          outputs.push(await scanPhoto(image))
+        }
+        document.body.textContent =
+          'Landscape rejected. Package samples: ' + JSON.stringify(outputs)
+      } catch (err) {
+        document.body.textContent = 'FAIL — ' + err
+      }
+    </script>
+  </body>
+</html>
