@@ -1,5 +1,7 @@
 # Aura AI
 
+**[Open Aura](https://aura-by-lavish.vercel.app/)** · [Journal](https://aura-by-lavish.vercel.app/#journal) · [Insights](https://aura-by-lavish.vercel.app/#insights)
+
 A mood journal for a short daily check-in. Choose a mood, write about your day, or add an optional photo. Review a reflection, try a small activity and listen to an original soundscape. No account or API key is needed.
 
 ## Try it
@@ -21,7 +23,7 @@ A mood journal for a short daily check-in. Choose a mood, write about your day, 
 
 Notes and photos are processed locally. Photos and facial scores are discarded. This browser profile’s journal is readable by others with access to it, is not encrypted by the app and does not sync across devices. Clearing site storage removes entries. Export a JSON copy in settings before clearing data. The export contains the notes in plain text.
 
-Camera capture needs HTTPS or localhost and permission. You can also choose a JPEG, PNG or WebP file up to 12 MB. Voice input and read-aloud depend on browser support and can use browser-provided online speech services. Typing and manual check-in remain available without media permissions. No visitor data is included in the repository or needed for the app.
+Camera capture needs HTTPS or localhost and permission. You can also choose a JPEG, PNG or WebP file up to 12 MB. Voice input and read-aloud depend on browser support and can use browser-provided online speech services. Typing and manual check-in remain available without media permissions. This release starts with an empty journal and does not need any server-side user data.
 
 ## Development
 
